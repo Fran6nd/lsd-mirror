@@ -299,8 +299,9 @@ static void on_version(plid pid, unsigned idChar, unsigned major, unsigned minor
 				st->p[pid].quirks[(quirk)/2] |= QENABLED << (quirk)%2*4; \
 			} while (0)
 
-		/* TODO: probably exclude aos.dll from this if anyone uses that */
+		/* TODO: probably exclude aos.dll from these if anyone uses that */
 		ENABLE_QUIRK(QUIRK_NO_NAMEGLITCH);
+		ENABLE_QUIRK(QUIRK_UNSCREWED_DISCONNECT_DATA);
 
 		switch (st->p[pid].idChar) {
 		case 'B':

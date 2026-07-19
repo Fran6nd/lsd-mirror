@@ -854,6 +854,13 @@ static int disconnect(lua_State *l) {
 	plid pid = check_plid(l, 1);
 	unsigned reason = luaL_checknumber(l, 2);
 
+	/* Technically the condition here should be for map transfer and
+	 * not for connected -- it's just assumed map transfer isn't active
+	 * if the client is connected. Maybe this behavior should be changed.
+	 */
+	if (st->p[pid].connected && !st->f.has_quirk(pid, QUIRK_UNSCREWED_DISCONNECT_DATA, st))
+		reason = reason < sizeof(voxlap_codemap)/sizeof(*voxlap_codemap) ? voxlap_codemap[reason] : 0;
+
 	if (reason == 2 && st->f.has_quirk(pid, QUIRK_SCREWED_DISCONNECT_DATA, st))
 		reason = 10;
 
@@ -865,6 +872,10 @@ static int disconnect(lua_State *l) {
 static int disconnect_now(lua_State *l) {
 	plid pid = check_plid(l, 1);
 	unsigned reason = luaL_checknumber(l, 2);
+
+	/* Like in disconnect(), this assumes connected means map transfer. */
+	if (st->p[pid].connected && !st->f.has_quirk(pid, QUIRK_UNSCREWED_DISCONNECT_DATA, st))
+		reason = reason < sizeof(voxlap_codemap)/sizeof(*voxlap_codemap) ? voxlap_codemap[reason] : 0;
 
 	if (reason == 2 && st->f.has_quirk(pid, QUIRK_SCREWED_DISCONNECT_DATA, st))
 		reason = 10;

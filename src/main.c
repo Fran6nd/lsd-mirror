@@ -1690,8 +1690,20 @@ static void atexit_server(void) {
 	close_lua();
 
 	for (i=0;i<exit_st->host->peerCount;i++) {
-		if (exit_st->host->peers[i].state == ENET_PEER_STATE_CONNECTED)
-			enet_peer_disconnect_now(exit_st->host->peers+i, 5); /* "Server shutdown" to betterspades and maybe iv of spades */
+		if (exit_st->host->peers[i].state == ENET_PEER_STATE_CONNECTED) {
+			/* "Server shutdown" to betterspades and maybe iv of spades,
+			 * voxlap gets "RELOAD".
+			 */
+			unsigned code = 5;
+
+			/* The non-(st->f) version of has_quirk is intentionally
+			 * called here since lua was just closed.
+			 */
+			if (exit_st->p[i].connected && !has_quirk(i, QUIRK_UNSCREWED_DISCONNECT_DATA, exit_st))
+				code = voxlap_codemap[5];
+
+			enet_peer_disconnect_now(exit_st->host->peers+i, code);
+		}
 	}
 
 	for (i=0;i<exit_st->ms.host->peerCount;i++) {

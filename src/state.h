@@ -128,6 +128,22 @@ enum Quirks {
 	 */
 	QUIRK_NO_NAMEGLITCH,
 
+	/* This is what confused notafile with that SCREWED_DISCONNECT_DATA:
+	 * voxlap disconnect codes come directly out of the language strings
+	 * file (e.g., languages/AoSLang-EN.bin) when not in map transfer mode,
+	 * except for 0, which maps onto 71, "Server disconnect".
+	 *
+	 * Clients with this quirk handle disconnect codes consistently whether
+	 * inside of or outside of map transfer mode. They may or may not
+	 * also be affected by SCREWED_DISCONNECT_DATA.
+	 *
+	 * If you want to have some fun, there are a good few funny strings
+	 * in that language file -- you'll just have to override the server's
+	 * heuristics on this quirk to handle the raw, unprocessed disconnect
+	 * code.
+	 */
+	QUIRK_UNSCREWED_DISCONNECT_DATA,
+
 	/* Not an actual quirk, just 1 plus the last quirk. */
 	QUIRK_MAX
 };
@@ -155,8 +171,15 @@ static const uint8_t quirk_prefs[] = {
 
 	QBIT(QUIRK_RESERVED,                0) |
 	QBIT(QUIRK_Z_OFF_2,                 0) |
-	QBIT(QUIRK_NO_NAMEGLITCH,           1),
+	QBIT(QUIRK_NO_NAMEGLITCH,           1) |
+	QBIT(QUIRK_UNSCREWED_DISCONNECT_DATA, 1),
 };
+
+/* Used when QUIRK_UNSCREWED_DISCONNECT_DATA is off.
+ * 5 is mapped to "RELOAD", and
+ * 6 is mapped (ambiguously) to "Server full".
+ */
+static const unsigned voxlap_codemap[] = {0, 8, 10, 11, 9, 61, 9};
 
 /* TODO: QUIRK_NODEADNADE */
 /* TODO: QUIRK_BORKEDRELOAD */

@@ -1152,12 +1152,24 @@ static int load_map(const char *name, struct State *st) {
 /* You probably want to call this after game end and before map load. TODO: you can figure it out */
 /* TODO: rename since it clears score too */
 static void boot_players_to_limbo(struct State *st) {
-	plid i;
+	plid i, j;
 
 	st->globals.teamscore[0] = 0;
 	st->globals.teamscore[1] = 0;
 	for (i=0;i<MAX_PLAYERS;i++) {
 		int wasalive = st->p[i].alive;
+
+		/* TODO: check client behavior with this */
+		if (st->p[i].joined) {
+			for (j=0;j<MAX_PLAYERS;j++) {
+				/* Only voxlap (i.e., clients with QUIRK_NO_NAMEGLITCH)
+				 * plays well with receiving player disconnects during
+				 * map load, as far as I can tell.
+				 */
+				if (st->p[j].connected && !st->f.has_quirk(j, QUIRK_NO_NAMEGLITCH, st))
+					st->f.send_disconnect(j, i, st);
+			}
+		}
 
 		/* TODO: holy fragility with these timers */
 		st->p[i].joined = 0;

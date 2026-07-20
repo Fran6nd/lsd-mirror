@@ -115,6 +115,19 @@ enum Quirks {
 	 */
 	QUIRK_Z_OFF_2,
 
+	/* Voxlap accepts player disconnect packets (a la send_disconnect())
+	 * during its map transfer mode; they do not emit anything to chat
+	 * in this mode, but *do* prevent the "nameglitch".
+	 * (Yes, pyspades screws this up.)
+	 *
+	 * Nameglitch (noun): a player joins as "Bob", plays for a while,
+	 * and then the map changes. Bob leaves during the map change.
+	 * Later, a player joins with the same ID but a different name,
+	 * "Alice". Voxlap users who were connected when Bob was connected
+	 * or earlier will see Alice's name as "Bob" instead of "Alice".
+	 */
+	QUIRK_NO_NAMEGLITCH,
+
 	/* Not an actual quirk, just 1 plus the last quirk. */
 	QUIRK_MAX
 };
@@ -141,7 +154,8 @@ static const uint8_t quirk_prefs[] = {
 	QBIT(QUIRK_UTF8_COLOR_IMG,          1),
 
 	QBIT(QUIRK_RESERVED,                0) |
-	QBIT(QUIRK_Z_OFF_2,                 0),
+	QBIT(QUIRK_Z_OFF_2,                 0) |
+	QBIT(QUIRK_NO_NAMEGLITCH,           1),
 };
 
 /* TODO: QUIRK_NODEADNADE */

@@ -11,8 +11,8 @@
 #	define ARCH AUDIT_ARCH_I386
 #elif defined(__x86_64__)
 #	define ARCH AUDIT_ARCH_X86_64
-#elif defined(__arm__)
-#	define ARCH AUDIT_ARCH_ARM
+#elif defined(__aarch64__)
+#	define ARCH AUDIT_ARCH_AARCH64
 #else
 #	error unknown seccomp arch
 #endif
@@ -57,12 +57,22 @@ static void sandbox_seccomp(void)
 
 		allow(SYS_read),            /*   0 */
 		allow(SYS_write),           /*   1 */
+#ifdef __aarch64__
+		allow(SYS_openat),
+		allow(SYS_statx),
+		allow(SYS_ppoll),
+		allow(SYS_renameat),
+		allow(SYS_unlinkat),
+#else
 		allow(SYS_open),            /*   2 */
-		allow(SYS_close),           /*   3 */
 		allow(SYS_stat),            /*   4 */
 		allow(SYS_fstat),           /*   5 */
 		allow(SYS_lstat),           /*   6 */
 		allow(SYS_poll),            /*   7 */
+		allow(SYS_rename),          /*  82 */
+		allow(SYS_unlink),          /*  87 */
+#endif
+		allow(SYS_close),           /*   3 */
 		allow(SYS_lseek),           /*   8 */
 		allow(SYS_mmap),            /*   9 */
 		allow(SYS_mprotect),        /*  10 */
@@ -99,8 +109,6 @@ static void sandbox_seccomp(void)
 		allow(SYS_fdatasync),       /*  75 */
 		allow(SYS_ftruncate),       /*  77 */
 		allow(SYS_getcwd),          /*  79 */
-		allow(SYS_rename),          /*  82 */
-		allow(SYS_unlink),          /*  87 */
 		allow(SYS_fchmod),          /*  91 */
 		allow(SYS_geteuid),         /* 107 */
 #ifdef __GLIBC__

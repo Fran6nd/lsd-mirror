@@ -38,7 +38,7 @@ OpenSpades' variant of CP-437 is used instead of Voxlap's variant.
 QUIRK_UTF8 ->
 Sent and received strings may begin with a <code>&apos;\xff&apos;</code> byte and be followed by valid
 UTF-8, in which case that UTF-8 is used directly instead of the whole thing (including
-<code>&apos;\xff&apos;</code> being decoded as CP-437.
+<code>&apos;\xff&apos;</code>) being decoded as CP-437.
 
 QUIRK_ASCII ->
 The printable subset of ASCII (including the space) is used in place of sent and received CP-437.

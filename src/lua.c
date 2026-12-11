@@ -1608,7 +1608,7 @@ void hook_lua(const char *cfg, struct State *st2) {
 	SETMACRO(QUIRK_ASCII);
 	SETMACRO(QUIRK_OS_BACTION_CULL);
 	SETMACRO(QUIRK_UTF8_COLOR_IMG);
-	SETMACRO(QUIRK_INSKY);
+	SETMACRO(QUIRK_Z_OFF_2);
 
 	lua_pushliteral(l, GIT_COMMIT);
 	lua_setglobal(l, "GIT_COMMIT");

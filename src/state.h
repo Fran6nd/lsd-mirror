@@ -56,7 +56,7 @@ typedef fvec3p fvec3;
 
 enum Quirks {
 	/* BetterSpades likes to handle CreatePlayer's position verbatim,
-	 * as opposed to having a Z offset of 2.
+	 * as opposed to having a Z offset of -2.4.
 	 */
 	QUIRK_INFLOOR = 0,
 
@@ -106,10 +106,14 @@ enum Quirks {
 	 */
 	QUIRK_UTF8_COLOR_IMG,
 
-	/* ZeroSpades decided CreatePlayer should be off by 2.4 instead of just 2
-	 * (commit 1675f07f81327a97b180f76f19bb67f801c3c8ce)
+	/* Formerly QUIRK_INSKY (superseded by QUIRK_Z_OFF_2) */
+	QUIRK_RESERVED,
+
+	/* OpenSpades handles CreatePlayer with z - 2 instead of z - 2.4.
+	 * ZeroSpades not affected since
+	 * commit 1675f07f81327a97b180f76f19bb67f801c3c8ce
 	 */
-	QUIRK_INSKY,
+	QUIRK_Z_OFF_2,
 
 	/* Not an actual quirk, just 1 plus the last quirk. */
 	QUIRK_MAX
@@ -136,7 +140,8 @@ static const uint8_t quirk_prefs[] = {
 	/* QUIRK_OS_BACTION_CULL is automatically set to the current cull personality before sending */
 	QBIT(QUIRK_UTF8_COLOR_IMG,          1),
 
-	QBIT(QUIRK_INSKY,                   0),
+	QBIT(QUIRK_RESERVED,                0) |
+	QBIT(QUIRK_Z_OFF_2,                 0),
 };
 
 /* TODO: QUIRK_NODEADNADE */

@@ -319,11 +319,12 @@ static void on_version(plid pid, unsigned idChar, unsigned major, unsigned minor
 			if (strstr(st->p[pid].verMsg, "ZeroSpades")) {
 				ENABLE_QUIRK(QUIRK_SCREWED_DISCONNECT_DATA);
 				ENABLE_QUIRK(QUIRK_UTF8_COLOR_IMG);
-				ENABLE_QUIRK(QUIRK_INSKY);
 			} else if (strstr(st->p[pid].verMsg, "IV of Spades")) {
 				ENABLE_QUIRK(QUIRK_SCREWED_DISCONNECT_DATA);
 				ENABLE_QUIRK(QUIRK_UTF8_COLOR_IMG);
-			}
+				ENABLE_QUIRK(QUIRK_Z_OFF_2);
+			} else
+				ENABLE_QUIRK(QUIRK_Z_OFF_2);
 
 			break;
 		}

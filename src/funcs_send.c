@@ -319,7 +319,7 @@ static void send_spawn_player(plid pid, fvec3 pos, unsigned gun, unsigned team, 
 			 */
 			if      (st->f.has_quirk(i, QUIRK_INFLOOR, st))
 				cr.pos.z = pos.z - 2;
-			else if (st->f.has_quirk(i, QUIRK_INSKY, st))
+			else if (!st->f.has_quirk(i, QUIRK_Z_OFF_2, st))
 				cr.pos.z = pos.z + 0.4;
 			else
 				cr.pos.z = pos.z;

@@ -5,8 +5,8 @@ local mod = init_mod();
 local s = "%c%p%s";
 
 local function assemble_character(chars)
-	if (chars == "i" or chars == "1" or chars == "l" or chars == "|" or chars == "e" or chars == "a" or chars == "@") then
-		chars = "i1l|ea@";
+	if (chars == "i" or chars == "1" or chars == "l" or chars == "|" or chars == "e" or chars == "3" or chars == "a" or chars == "@") then
+		chars = "i1l|e3a@";
 	elseif (chars == "g" or chars == "q" or chars == "9" or chars == "6") then
 		chars = "gq96";
 	elseif (chars == "o" or chars == "0") then
